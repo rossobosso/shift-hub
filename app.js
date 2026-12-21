@@ -158,4 +158,17 @@
 
   render();
   updateOnline();
+
+  // Service worker: lets the app open offline. Moved here from index.html so no inline scripts are needed.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
+      // When a new version takes over, reload once so it shows right away.
+      var hadController = !!navigator.serviceWorker.controller;
+      var reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (hadController && !reloaded) { reloaded = true; location.reload(); }
+      });
+    });
+  }
 })();

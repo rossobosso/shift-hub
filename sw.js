@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const CACHE_NAME = 'shift-hub-' + CACHE_VERSION;
 
 const APP_SHELL = [
@@ -6,6 +6,7 @@ const APP_SHELL = [
   './index.html',
   './styles.css',
   './app.js',
+  './theme-init.js',
   './manifest.webmanifest',
   './icon.svg',
   './icon-192.png',
