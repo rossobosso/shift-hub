@@ -1,8 +1,8 @@
 (function () {
   'use strict';
 
-  // All destination links live here. Plain same-window links (no target),
-  // so the phone opens them in its own browser view.
+  // All destination links live here. They open in a separate browser view
+  // (target=_blank), which has its own Close/Done button back to the app.
   var LINKS = [
     { label: 'Clock in / out', url: 'https://mytlc.bestbuy.com', icon: 'clock' },
     { label: 'Benefits', url: 'https://worklife.alight.com/ah-angular-afirst-web/#/web/bestbuy/login?forkPage=false', icon: 'heart' },
@@ -45,6 +45,8 @@
     LINKS.forEach(function (link) {
       var a = el('a', 'tile');
       a.href = link.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
       var icon = el('span', 'tile-icon');
       icon.innerHTML = ICONS[link.icon]; // constant SVG only
       a.appendChild(icon);
@@ -67,7 +69,7 @@
     section.appendChild(el('h2', '', 'About'));
     section.appendChild(el('p', '', 'Shift Hub is an unofficial personal shortcut app. It is not made by or affiliated with Best Buy.'));
     section.appendChild(el('p', '', 'It never stores logins or passwords. Each site uses its own login page.'));
-    section.appendChild(el('p', '', "Tap a button to open that site. Use the site's Close or Done button, or your phone's back gesture, to return."));
+    section.appendChild(el('p', '', "Tap a button to open that site. It opens in a browser view on top of the app. Tap X, Close or Done, or switch back to Shift Hub, to return here."));
     app.appendChild(section);
   }
 
