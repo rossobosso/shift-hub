@@ -5,6 +5,7 @@
   // (target=_blank), which has its own Close/Done button back to the app.
   var LINKS = [
     { label: 'Clock in / out', url: 'https://mytlc.bestbuy.com', icon: 'clock' },
+    { label: 'Workday', url: 'https://www.myworkday.com/wday/authgwy/bestbuy/login.htmld', icon: 'briefcase' },
     { label: 'Benefits', url: 'https://worklife.alight.com/ah-angular-afirst-web/#/web/bestbuy/login?forkPage=false', icon: 'heart' },
     { label: 'Learning', url: 'https://bbylearningnetwork.com/', icon: 'book' },
     { label: '401(k)', url: 'https://my.voya.com/myvoyageui/#/workplace-dashboard', icon: 'coin' }
@@ -15,6 +16,7 @@
     clock: SVG_OPEN + '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
     heart: SVG_OPEN + '<path d="M12 21C12 21 4 14 4 9.5C4 7 6 5 8.5 5C10 5 11.5 6 12 7.5C12.5 6 14 5 15.5 5C18 5 20 7 20 9.5C20 14 12 21 12 21Z"/></svg>',
     book: SVG_OPEN + '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>',
+    briefcase: SVG_OPEN + '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>',
     coin: SVG_OPEN + '<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.8-1.5-1.3-2.8-1.3-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2.1 2.8.9 2.8 2.1-1.2 2-2.8 2c-1.3 0-2.3-.5-2.8-1.3"/><line x1="12" y1="6" x2="12" y2="7.9"/><line x1="12" y1="16.1" x2="12" y2="18"/></svg>'
   };
 
