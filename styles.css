@@ -11,10 +11,26 @@
   --muted:#5A6570;
   --banner-bg:#FFF3CD;
   --banner-text:#1D252C;
+  --label:#0046BE;
 }
 
+/* Dark: picked in the app, or Auto with the phone in dark mode */
+:root[data-theme="dark"]{
+  --bg:#111111;
+  --text:#F2F2F2;
+  --bar-bg:#1E1E1E;
+  --bar-text:#F2F2F2;
+  --bar-border:#F26722;
+  --card:#1E1E1E;
+  --accent:#F26722;
+  --muted:#B0B0B0;
+  --banner-bg:#F26722;
+  --banner-text:#111111;
+  --label:#F2F2F2;
+  color-scheme:dark;
+}
 @media(prefers-color-scheme:dark){
-  :root{
+  :root:not([data-theme="light"]){
     --bg:#111111;
     --text:#F2F2F2;
     --bar-bg:#1E1E1E;
@@ -25,9 +41,11 @@
     --muted:#B0B0B0;
     --banner-bg:#F26722;
     --banner-text:#111111;
+    --label:#F2F2F2;
+    color-scheme:dark;
   }
-  .tile-label{color:var(--text)}
 }
+:root[data-theme="light"]{color-scheme:light}
 
 [hidden]{display:none!important}
 
@@ -69,7 +87,27 @@ body{
 .topbar .title{
   margin:0;
   font-size:1.25rem;
+  flex:1;
 }
+
+.theme-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:36px;
+  padding:0 12px;
+  background:transparent;
+  color:inherit;
+  border:1.5px solid currentColor;
+  border-radius:18px;
+  font:inherit;
+  font-size:.875rem;
+  font-weight:600;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.theme-btn svg{width:18px;height:18px}
+.theme-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 
 .back-btn{
   width:44px;
@@ -111,7 +149,7 @@ main:focus{outline:none}
   background:var(--card);
   border:2px solid var(--accent);
   border-radius:14px;
-  color:var(--accent);
+  color:var(--label);
   text-decoration:none;
   font-weight:600;
   text-align:center;

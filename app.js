@@ -21,6 +21,50 @@
   var app = document.getElementById('app');
   var banner = document.getElementById('offline-banner');
   var backBtn = document.getElementById('back-btn');
+  var themeBtn = document.getElementById('theme-btn');
+
+  // Theme: Auto (follow the phone), Light (Best Buy blue) or Dark (black and orange).
+  // Only this one word is saved on the phone.
+  var THEMES = ['auto', 'light', 'dark'];
+  var THEME_NAMES = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+  var THEME_ICONS = {
+    auto: SVG_OPEN + '<circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>',
+    light: SVG_OPEN + '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    dark: SVG_OPEN + '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>'
+  };
+  var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function getTheme() {
+    try {
+      var t = localStorage.getItem('theme');
+      return THEMES.indexOf(t) >= 0 ? t : 'auto';
+    } catch (e) { return 'auto'; }
+  }
+
+  function applyTheme(t) {
+    var root = document.documentElement;
+    if (t === 'auto') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', t);
+    var isDark = t === 'dark' || (t === 'auto' && darkQuery && darkQuery.matches);
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', isDark ? '#111111' : '#0046BE');
+    themeBtn.innerHTML = THEME_ICONS[t]; // constant SVG only
+    themeBtn.appendChild(document.createTextNode(THEME_NAMES[t]));
+    themeBtn.setAttribute('aria-label', 'Theme: ' + THEME_NAMES[t] + '. Tap to change.');
+  }
+
+  themeBtn.addEventListener('click', function () {
+    var next = THEMES[(THEMES.indexOf(getTheme()) + 1) % THEMES.length];
+    try {
+      if (next === 'auto') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
+    } catch (e) {}
+    applyTheme(next);
+  });
+  if (darkQuery && darkQuery.addEventListener) {
+    darkQuery.addEventListener('change', function () { applyTheme(getTheme()); });
+  }
+  applyTheme(getTheme());
 
   app.setAttribute('tabindex', '-1');
 
@@ -69,6 +113,7 @@
     section.appendChild(el('h2', '', 'About'));
     section.appendChild(el('p', '', 'Shift Hub is an unofficial personal shortcut app. It is not made by or affiliated with Best Buy.'));
     section.appendChild(el('p', '', 'It never stores logins or passwords. Each site uses its own login page.'));
+    section.appendChild(el('p', '', 'The theme button in the top bar switches between Auto (follows your phone), Light and Dark.'));
     section.appendChild(el('p', '', "Tap a button to open that site. It opens in a browser view on top of the app. Tap X, Close or Done, or switch back to Shift Hub, to return here."));
     app.appendChild(section);
   }

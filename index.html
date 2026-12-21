@@ -11,6 +11,14 @@
   <meta name="apple-mobile-web-app-title" content="Shift Hub">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="robots" content="noindex">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -26,6 +34,7 @@
       </svg>
     </button>
     <h1 class="title">Shift Hub</h1>
+    <button id="theme-btn" class="theme-btn" type="button"></button>
   </header>
   <main id="app"></main>
   <script src="app.js" defer></script>
