@@ -6,7 +6,7 @@
   var LINKS = [
     { label: 'Clock in / out', url: 'https://mytlc.bestbuy.com', icon: 'clock' },
     { label: 'Benefits', url: 'https://worklife.alight.com/ah-angular-afirst-web/#/web/bestbuy/login?forkPage=false', icon: 'heart' },
-    { label: 'Learning', url: 'http://bbylearningnetwork.com/', icon: 'book' },
+    { label: 'Learning', url: 'https://bbylearningnetwork.com/', icon: 'book' },
     { label: '401(k)', url: 'https://my.voya.com/myvoyageui/#/workplace-dashboard', icon: 'coin' }
   ];
 
